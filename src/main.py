@@ -198,7 +198,8 @@ def analyze_stock(ticker: str, period: int = 252, db: Session = Depends(get_db))
     """
     Retorna uma análise de performance completa para um ativo específico.
     """
-    analysis = analytics_service.analisar_ativo(db, ticker, period)
+    service = analytics_service.AnalyticsService(db)
+    analysis = service.analisar_ativo(ticker.upper(), period)
     if "error" in analysis:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
